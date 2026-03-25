@@ -39,6 +39,7 @@ class ChatRequest(BaseModel):
     report_context: Optional[str] = Field(
         None, description="Stringified report parameters for context"
     )
+    language: str = Field("english", description="Preferred response language")
 
 
 class ChatResponse(BaseModel):
@@ -51,3 +52,25 @@ class TranslationRequest(BaseModel):
 
 class TranslationResponse(BaseModel):
     translated_text: str
+
+
+class ResultItem(BaseModel):
+    test: str = Field(..., description="Name of test parameter")
+    value: str = Field(..., description="Measured value")
+    unit: str = Field("", description="Measurement unit")
+    status: str = Field(..., description="NORMAL | BORDERLINE | ABNORMAL")
+    explanation: str = Field("", description="Plain-language explanation")
+    advice: str = Field("", description="Simple recommendation")
+
+
+class ReportResponse(BaseModel):
+    summary: str = Field(..., description="Short overall summary for the report")
+    see_doctor_urgently: bool = Field(
+        False, description="True when risk level suggests urgent medical attention"
+    )
+    results: List[ResultItem] = Field(default_factory=list)
+    disclaimer: str = Field(
+        "This analysis is AI-generated and intended for informational purposes only. "
+        "Please consult a qualified medical professional before making any health decisions."
+    )
+    language: str = Field("english", description="Response language")
