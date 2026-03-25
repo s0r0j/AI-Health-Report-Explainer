@@ -41,16 +41,3 @@ def _extract_from_image(file_bytes: bytes) -> str:
     except Exception as e:
         print(f"[OCR] Image extraction error: {e}")
         return ""
-
-
-def extract_text(file_bytes: bytes, filename: str) -> str:
-    """
-    Backward-compatible helper used by API routes.
-    Chooses extraction strategy from filename extension.
-    """
-    lower_name = (filename or "").lower()
-    if lower_name.endswith(".pdf"):
-        return _extract_from_pdf(file_bytes)
-    if lower_name.endswith((".png", ".jpg", ".jpeg", ".tiff", ".bmp")):
-        return _extract_from_image(file_bytes)
-    raise ValueError(f"Unsupported file type: {filename}")
